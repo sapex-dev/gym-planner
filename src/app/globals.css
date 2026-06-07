@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ─── DARK THEME (default) ─────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+
+  /* Zinc color overrides (Tailwind's defaults — listed for reference) */
+  --color-zinc-950: oklch(0.145 0 0);
+  --color-zinc-900: oklch(0.21 0 0);
+  --color-zinc-800: oklch(0.269 0 0);
+  --color-zinc-700: oklch(0.371 0 0);
+  --color-zinc-600: oklch(0.442 0 0);
+  --color-zinc-500: oklch(0.553 0 0);
+  --color-zinc-400: oklch(0.709 0 0);
+  --color-zinc-300: oklch(0.839 0 0);
+  --color-zinc-200: oklch(0.925 0 0);
+  --color-zinc-100: oklch(0.967 0 0);
+  --color-zinc-50:  oklch(0.985 0 0);
+}
+
+/* ─── LIGHT THEME ───────────────────────────────────────── */
+/* Inverts the zinc scale: near-black → near-white and vice versa */
+[data-theme="light"] {
+  --background: #fafafa;
+  --foreground: #18181b;
+
+  /* Flip the entire zinc palette */
+  --color-zinc-950: #fafafa;   /* was near-black → now near-white (app bg)     */
+  --color-zinc-900: #f4f4f5;   /* was very dark  → now very light (card bg)    */
+  --color-zinc-800: #e4e4e7;   /* was dark       → now light gray (borders)    */
+  --color-zinc-700: #d4d4d8;
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-400: #52525b;   /* muted text     → readable on white           */
+  --color-zinc-300: #3f3f46;   /* secondary text                               */
+  --color-zinc-200: #27272a;   /* primary text   → dark on light bg            */
+  --color-zinc-100: #18181b;
+  --color-zinc-50:  #09090b;   /* was near-white → now near-black              */
+}
+
+/* ─── TAILWIND THEME TOKENS ────────────────────────────── */
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* ─── BASE STYLES ──────────────────────────────────────── */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  padding-top:    env(safe-area-inset-top,    0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left:   env(safe-area-inset-left,   0px);
+  padding-right:  env(safe-area-inset-right,  0px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* ─── SMOOTH THEME TRANSITION ──────────────────────────── */
+/* Only transition color-related properties, not transforms/opacity
+   (avoids interfering with animations & timers) */
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.25s ease,
+    border-color     0.25s ease,
+    color            0.25s ease,
+    box-shadow       0.25s ease;
+}
+
+/* Re-allow instant transitions for elements that need them */
+.no-theme-transition,
+.no-theme-transition * {
+  transition: none !important;
+}
+
+/* ─── UTILITY: hide scrollbar ──────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── CUSTOM ANIMATION ─────────────────────────────────── */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(1.03); }
+}
+.animate-soft-pulse {
+  animation: soft-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
